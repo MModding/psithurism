@@ -1,15 +1,12 @@
 package com.mmodding.psithurism.fluid;
 
-import com.mmodding.library.fluid.api.AdvancedFlowableFluid;
-import com.mmodding.library.fluid.api.property.FluidProperties;
 import com.mmodding.psithurism.init.PsithurismBlocks;
 import com.mmodding.psithurism.init.PsithurismFluids;
 import com.mmodding.psithurism.init.PsithurismItems;
 import com.mmodding.psithurism.init.PsithurismParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -27,22 +24,16 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
-public class OnsenWaterFluid extends AdvancedFlowableFluid {
+public class OnsenWaterFluid extends FlowingFluid {
 
-	public OnsenWaterFluid(boolean still) {
-		super(BlockStateProperties.LEVEL_FLOWING, still);
+	public OnsenWaterFluid(Fluid.Properties properties) {
+		super(properties);
 	}
-
-	@Override
-	protected void createFluidProperties(FluidProperties.Builder builder) {}
-
-	@Override
-	public void neighborCollision(Level level, BlockPos blockPos, Direction direction, BlockPos blockPos1) {}
 
 	@Override
 	protected void entityInside(Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier) {
@@ -51,21 +42,6 @@ public class OnsenWaterFluid extends AdvancedFlowableFluid {
 		if (entity instanceof LivingEntity livingEntity && livingEntity.tickCount % 60 == 0) {
 			livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, false, false));
 		}
-	}
-
-	@Override
-	public ParticleOptions getDrippingParticle() {
-		return ParticleTypes.DRIPPING_WATER;
-	}
-
-	@Override
-	public Fluid getFlowing() {
-		return PsithurismFluids.FLOWING_ONSEN_WATER;
-	}
-
-	@Override
-	public Fluid getSource() {
-		return PsithurismFluids.ONSEN_WATER;
 	}
 
 	@Override
@@ -101,13 +77,13 @@ public class OnsenWaterFluid extends AdvancedFlowableFluid {
 	}
 
 	@Override
-	public Item getBucket() {
-		return PsithurismItems.ONSEN_WATER_BUCKET;
+	public ResourceKey<Item> getBucket() {
+		return PsithurismItems.ONSEN_WATER_BUCKET.builtInRegistryHolder().key();
 	}
 
 	@Override
-	protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other, Direction direction) {
-		return direction == Direction.DOWN && !other.isSame(PsithurismFluids.FLOWING_ONSEN_WATER) && !other.isSame(PsithurismFluids.ONSEN_WATER);
+	protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+		return direction == Direction.DOWN && !other.is(PsithurismFluids.ONSEN_WATER);
 	}
 
 	@Override

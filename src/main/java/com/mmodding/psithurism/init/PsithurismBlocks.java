@@ -15,6 +15,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.material.PushReaction;
 
 public class PsithurismBlocks {
 
-	public static final Block ONSEN_WATER = register("onsen_water", properties -> new LiquidBlock(PsithurismFluids.FLOWING_ONSEN_WATER, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
+	public static final Block ONSEN_WATER = register("onsen_water", properties -> new LiquidBlock(PsithurismFluids.ONSEN_WATER, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
 
 	public static final Block WHITE_PETALS = register("white_petals", p -> new FlowerBedBlock(p, 3), BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)).registerItem();
 
@@ -73,10 +74,10 @@ public class PsithurismBlocks {
 	public static final Block MEDIUM_PLAITED_TATAMI_MAT = register("medium_plaited_tatami_mat", MediumTatamiMatBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.white()).pushReaction(PushReaction.POPPED)).registerItem();
 	public static final Block LARGE_PLAITED_TATAMI_MAT = register("large_plaited_tatami_mat", LargeTatamiMatBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.white()).pushReaction(PushReaction.POPPED)).registerItem();
 
-	public static final Block REGULAR_PAPER_LANTERN = register("regular_paper_lantern", PaperLanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).sound(SoundType.PACKED_MUD).lightLevel(_ -> 13)).registerItem();
-	public static final Block RED_PAPER_LANTERN = register("red_paper_lantern", PaperLanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).sound(SoundType.PACKED_MUD).lightLevel(_ -> 13)).registerItem();
+	public static final Block REGULAR_PAPER_LANTERN = register("regular_paper_lantern", PaperLanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).sound(BlockSoundSets.PACKED_MUD).lightLevel(_ -> 13)).registerItem();
+	public static final Block RED_PAPER_LANTERN = register("red_paper_lantern", PaperLanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).sound(BlockSoundSets.PACKED_MUD).lightLevel(_ -> 13)).registerItem();
 
-	public static final Block STONE_LANTERN = register("stone_lantern", StoneLanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).sound(SoundType.STONE).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0)).registerItem();
+	public static final Block STONE_LANTERN = register("stone_lantern", StoneLanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).sound(BlockSoundSets.STONE).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0)).registerItem();
 	public static final Block NAMAKO_KABE = register("namako_kabe", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white())).registerItem();
 	public static final Block LARGE_NAMAKO_KABE = register("large_namako_kabe", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white())).registerItem();
 
@@ -106,8 +107,8 @@ public class PsithurismBlocks {
 	public static final BlockRelatives BLACKSTONE_KAWARA_TILES = BlockRelatives.registerStone(Psithurism.createId("blackstone_kawara_tile"), true, AutoMapper.identity(), false, false);
 	public static final BlockRelatives ASHINO_KAWARA_TILES = BlockRelatives.registerStone(Psithurism.createId("ashino_kawara_tile"), true, AutoMapper.identity(), false, false);
 
-	public static final Block RICE = register("rice", RiceCropBlock::new, BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED));
-	public static final Block SOYA = register("soya", SoyaCropBlock::new, BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED));
+	public static final Block RICE = register("rice", RiceCropBlock::new, BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED));
+	public static final Block SOYA = register("soya", SoyaCropBlock::new, BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED));
 
 	public static final Block IRON_MANHOLE = register("iron_manhole", properties -> new IronManholeBlock(BlockSetType.IRON, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_TRAPDOOR)).registerItem();
 	public static final Block COPPER_MANHOLE = register("copper_manhole", properties -> new WeatheringCopperTrapDoorBlock(BlockSetType.COPPER, WeatheringCopper.WeatherState.UNAFFECTED, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_TRAPDOOR.weathering().unaffected())).registerItem();

@@ -7,6 +7,7 @@ import com.mmodding.psithurism.client.renderer.KoiRenderer;
 import com.mmodding.psithurism.init.PsithurismEntityTypes;
 import com.mmodding.psithurism.init.PsithurismItems;
 import com.mmodding.psithurism.init.PsithurismWoodSets;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
@@ -21,8 +22,8 @@ public class PsithurismRenderers {
 		CosmeticRendererRegistry.registerPantsRenderer(PsithurismCosmetics.FOX_TAIL, PsithurismItems.FOX_TAIL);
 		CosmeticRendererRegistry.registerSuitRenderer(PsithurismCosmetics.WINTER_SCHOOL_BAG, PsithurismItems.WINTER_SCHOOL_BAG);
 		CosmeticRendererRegistry.registerSuitRenderer(PsithurismCosmetics.SUMMER_SCHOOL_BAG, PsithurismItems.SUMMER_SCHOOL_BAG);
-		EntityRenderers.register(PsithurismEntityTypes.KOI, KoiRenderer::new);
-		EntityRenderers.register(PsithurismWoodSets.DARK_CHERRY.getBoatEntityType(), context -> new BoatRenderer(context, PsithurismModelReferences.DARK_CHERRY_BOAT));
-		EntityRenderers.register(PsithurismWoodSets.DARK_CHERRY.getChestBoatEntityType(), context -> new BoatRenderer(context, PsithurismModelReferences.DARK_CHERRY_CHEST_BOAT));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, PsithurismEntityTypes.KOI, KoiRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, PsithurismWoodSets.DARK_CHERRY.getBoatEntityType(), context -> new BoatRenderer(context, PsithurismModelReferences.DARK_CHERRY_BOAT));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, PsithurismWoodSets.DARK_CHERRY.getChestBoatEntityType(), context -> new BoatRenderer(context, PsithurismModelReferences.DARK_CHERRY_CHEST_BOAT));
 	}
 }

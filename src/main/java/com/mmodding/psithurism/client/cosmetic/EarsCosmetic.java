@@ -1,7 +1,7 @@
 package com.mmodding.psithurism.client.cosmetic;
 
+import com.mmodding.library.rendering.api.client.model.EntityModelFactory;
 import com.mmodding.library.resource.api.client.cosmetic.Cosmetic;
-import com.mmodding.library.resource.api.client.model.EntityModelFactory;
 import com.mmodding.psithurism.Psithurism;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;

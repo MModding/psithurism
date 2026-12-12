@@ -42,7 +42,6 @@ public class PsithurismClient implements ExtendedClientModInitializer {
 		ParticleProviderRegistry.getInstance().register(PsithurismParticleTypes.ONSEN_STEAM, OnsenSmokeParticle.Provider::new);
 		FluidRenderingRegistry.register(
 			PsithurismFluids.ONSEN_WATER,
-			PsithurismFluids.FLOWING_ONSEN_WATER,
 			new FluidModel.Unbaked(
 				new Material(Identifier.withDefaultNamespace("block/water_still")),
 				new Material(Identifier.withDefaultNamespace("block/water_flow")),

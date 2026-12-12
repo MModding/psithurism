@@ -67,7 +67,7 @@ public class BirdbathBlock extends Block implements BucketPickup {
 	public ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
 		if (state.getValue(WATER_FILLED)) {
 			level.setBlock(pos, state.setValue(WATER_FILLED, false), 11);
-			return new ItemStack(Fluids.WATER.getBucket());
+			return new ItemStack(level.registryAccess().getOrThrow(Fluids.WATER.getBucket()));
 		}
 		else {
 			return ItemStack.EMPTY;

@@ -3,7 +3,7 @@ package com.mmodding.psithurism.block.entity;
 import com.mmodding.psithurism.block.TeruTeruBozuBlock;
 import com.mmodding.psithurism.init.PsithurismBlockEntityTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -56,7 +56,7 @@ public class TeruTeruBozuBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 }
