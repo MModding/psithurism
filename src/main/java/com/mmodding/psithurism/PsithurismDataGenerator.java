@@ -978,7 +978,7 @@ public class PsithurismDataGenerator implements ExtendedDataGeneratorEntrypoint 
 
 		@Override
 		protected void addTags(HolderLookup.Provider registries) {
-			this.valueBuilder(FluidTags.WATER)
+			this.valueBuilder(FluidTags.SWIMMABLE)
 				.add(PsithurismFluids.ONSEN_WATER);
 		}
 	}

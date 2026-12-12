@@ -4,6 +4,7 @@ import com.mmodding.psithurism.init.PsithurismBlocks;
 import com.mmodding.psithurism.init.PsithurismFluids;
 import com.mmodding.psithurism.init.PsithurismItems;
 import com.mmodding.psithurism.init.PsithurismParticleTypes;
+import net.fabricmc.fabric.api.block.v1.fluid.FabricFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.Vec3;
 
 public class OnsenWaterFluid extends FlowingFluid {
 
@@ -42,6 +44,17 @@ public class OnsenWaterFluid extends FlowingFluid {
 		if (entity instanceof LivingEntity livingEntity && livingEntity.tickCount % 60 == 0) {
 			livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, false, false));
 		}
+	}
+
+	@Override
+	public double getFlowScale(final Level level) {
+		return 0.014;
+	}
+
+	@Override
+	public boolean handleEntityTravelInFluid(LivingEntity entity, Vec3 input, double baseGravity, boolean isFalling, double oldY) {
+		FabricFluid.travelLikeInLava(entity, this, input, baseGravity, isFalling, oldY);
+		return true;
 	}
 
 	@Override
