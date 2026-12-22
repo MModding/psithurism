@@ -13,16 +13,16 @@ import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 public class PsithurismBlockLootProcessing {
 
 	public static void createRiceLoot(BlockLootSubProvider provider, Block block) {
-		/* LootItemCondition.Builder isMaxAge = MatchBlock.blockMatches(
+		LootItemCondition.Builder isMaxAge = MatchBlock.blockMatches(
 			provider.blocks, PsithurismBlocks.RICE, StatePropertiesPredicate.Builder.properties().hasProperty(((RiceCropBlock) PsithurismBlocks.RICE).getAgeProperty(), 1)
 		);
-		provider.add(block, provider.createCropDrops(block, PsithurismItems.RICE, PsithurismItems.RICE_PLANT, isMaxAge)); */
+		provider.add(block, provider.createCropDrops(block, PsithurismItems.RICE, PsithurismItems.RICE_PLANT, isMaxAge));
 	}
 
 	public static void createSoyaLoot(BlockLootSubProvider provider, Block block) {
-		/* LootItemCondition.Builder isMaxAge = MatchBlock.blockMatches(
+		LootItemCondition.Builder isMaxAge = MatchBlock.blockMatches(
 			provider.blocks, PsithurismBlocks.SOYA, StatePropertiesPredicate.Builder.properties().hasProperty(((SoyaCropBlock) PsithurismBlocks.SOYA).getAgeProperty(), 1)
 		);
-		provider.add(block, provider.createCropDrops(block, PsithurismItems.SOYA_GROWTHS, PsithurismItems.SOYBEANS, isMaxAge)); */
+		provider.add(block, provider.createCropDrops(block, PsithurismItems.SOYA_GROWTHS, PsithurismItems.SOYBEANS, isMaxAge));
 	}
 }
